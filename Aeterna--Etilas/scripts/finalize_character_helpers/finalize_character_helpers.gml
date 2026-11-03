@@ -249,19 +249,32 @@ function get_all_characteristics(cc)
 function equipment_find_item_by_id(item_id)
 {
     if (!variable_global_exists("equipment_data")) return undefined;
-    
-    var cats = variable_struct_get_names(global.equipment_data.weapons);
+    if (!is_string(item_id) || item_id == "") return undefined;
+
+    var cats = ["weapons", "armor", "gear"];
     for (var c = 0; c < array_length(cats); c++)
     {
-        var cat = cats[c];
-        var subcats = variable_struct_get_names(global.equipment_data.weapons[$ cat]);
-        for (var s = 0; s < array_length(subcats); s++)
+        var root = global.equipment_data[$ cats[c]];
+        if (!is_struct(root)) continue;
+
+        var groups = variable_struct_get_names(root);
+        for (var g = 0; g < array_length(groups); g++)
         {
-            var items = global.equipment_data.weapons[$ cat][$ subcats[s]];
-            for (var i = 0; i < array_length(items); i++)
+            var group = root[$ groups[g]];
+            if (!is_struct(group)) continue;
+
+            var subs = variable_struct_get_names(group);
+            for (var s = 0; s < array_length(subs); s++)
             {
-                if (items[i].id == item_id)
-                    return items[i];
+                var list = group[$ subs[s]];
+                if (!is_array(list)) continue;
+
+                for (var i = 0; i < array_length(list); i++)
+                {
+                    var it = list[i];
+                    if (is_struct(it) && variable_struct_exists(it, "id") && it.id == item_id)
+                        return it;
+                }
             }
         }
     }

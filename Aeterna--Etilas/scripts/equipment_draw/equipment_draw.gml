@@ -7,7 +7,6 @@ function equipment_shop_draw(cc)
         center_y: display_get_gui_height() * 0.5
     };
 
-    equipment_step_init(cc);
     var lay = equipment_layout(L);
 
 
@@ -15,7 +14,7 @@ function equipment_shop_draw(cc)
 	var gold_w = 220;
 	var gold_h = 50;
 	var gold_x = L.center_x - gold_w * 0.5;
-	var gold_y = 100;
+	var gold_y = 72;
 
 	draw_set_color(make_color_rgb(18, 18, 18));
 	draw_rectangle(gold_x, gold_y, gold_x + gold_w, gold_y + gold_h, false);
@@ -35,9 +34,14 @@ function equipment_shop_draw(cc)
     cc.equipment.hovered_category = "";
     cc.equipment.hovered_item = "";
 
-    draw_equipment_column(cc, lay.weapons_x, "weapons", "WEAPONS", lay);
-    draw_equipment_column(cc, lay.armor_x,   "armor",   "ARMOR",   lay);
-    draw_equipment_column(cc, lay.gear_x,    "gear",    "GEAR",    lay);
+equipment_draw_character_status(cc, lay.left_x, lay.left_y, lay.left_w, lay.left_h);
+
+draw_equipment_column(cc, lay.weapons_x, "weapons", "WEAPONS", lay);
+draw_equipment_column(cc, lay.armor_x,   "armor",   "ARMOR",   lay);
+draw_equipment_column(cc, lay.gear_x,    "gear",    "GEAR",    lay);
+
+
+equipment_draw_worn_panel(cc, lay.right_x, lay.right_y, lay.right_w, lay.right_h);
 
     // Confirm → finalize (always available for now)
     var screen_w = display_get_gui_width();
@@ -139,7 +143,6 @@ draw_text(
 
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
-draw_equipment_preview(cc);
 draw_equipment_tooltip(cc);
 briefing_draw(cc);
 draw_equipment_tooltip(cc);

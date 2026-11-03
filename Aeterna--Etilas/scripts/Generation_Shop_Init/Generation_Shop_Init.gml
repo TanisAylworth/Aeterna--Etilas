@@ -5,6 +5,30 @@ function generation_shop_init(cc)
     if (briefing_update(global.char_creation))
         return;
     
+// Wipe then reload from locked species
+cc.species_skill_choice_remaining = 0;
+cc.species_skill_choice_required  = 0;
+cc.species_talent_choice_remaining = 0;
+cc.species_talent_choice_required  = 0;
+
+var sch = get_species_skill_choices(cc);
+if (sch != undefined && variable_struct_exists(sch, "count"))
+{
+    cc.species_skill_choice_required  = sch.count;
+    cc.species_skill_choice_remaining = sch.count;
+}
+
+var tch = get_species_talent_choices(cc);
+if (tch != undefined && variable_struct_exists(tch, "count"))
+{
+    cc.species_talent_choice_required  = tch.count;
+    cc.species_talent_choice_remaining = tch.count;
+}
+
+show_debug_message("Slots for " + string(cc.locked_species)
+    + " skills " + string(cc.species_skill_choice_remaining) + "/" + string(cc.species_skill_choice_required)
+    + " talents " + string(cc.species_talent_choice_remaining) + "/" + string(cc.species_talent_choice_required));
+
     var L = {
         center_x: display_get_gui_width() * 0.5,
         center_y: display_get_gui_height() * 0.5

@@ -1410,8 +1410,9 @@ function draw_tables_column(cc, L, tables_x)
     draw_set_color(c_white);
     draw_text(tables_x, yy, "KNOWLEDGE TABLES");
 
-    draw_set_color(c_ltgray);
+    draw_set_color(c_aqua);
     draw_text(tables_x, yy + 28, "Free Choices: " + string(cc.generation.table_choices_remaining));
+	draw_set_color(c_ltgray);
     draw_text(tables_x, yy + 48, "Extra Tables cost 2 slots");
 
     // =========================================================
@@ -4076,10 +4077,14 @@ function draw_species_generation_overview(cc, box_x, box_y, box_w, box_h_max)
     var header = [];
     array_push(header, { text: "Species: " + species_get_display_name(cc), color: c_yellow });
 
-    var size_name = variable_struct_exists(cc, "size") && is_string(cc.size) && cc.size != ""
-        ? string_lower(cc.size)
-        : equipment_get_size_name(cc);
-    array_push(header, { text: "Size: " + size_name, color: c_ltgray });
+    var size_name = species_get_size_from_traits(cc);
+if (string_length(size_name) > 0)
+    size_name = string_upper(string_char_at(size_name, 1)) + string_copy(size_name, 2, string_length(size_name) - 1);
+
+array_push(header, {
+    text: "Size: " + size_name,
+    color: c_ltgray
+});
 
     if (variable_struct_exists(cc, "generation")
         && variable_struct_exists(cc.generation, "fixed_tables")
@@ -4095,15 +4100,15 @@ function draw_species_generation_overview(cc, box_x, box_y, box_w, box_h_max)
     if (variable_struct_exists(cc, "species_skill_choice_remaining")
         && cc.species_skill_choice_remaining > 0)
         array_push(header, {
-            text: "Skill choices left: " + string(cc.species_skill_choice_remaining),
-            color: c_aqua
+            text: "Skill choices: " + string(cc.species_skill_choice_remaining),
+            color: c_ltgray
         });
 
     if (variable_struct_exists(cc, "species_talent_choice_remaining")
         && cc.species_talent_choice_remaining > 0)
         array_push(header, {
-            text: "Talent choices left: " + string(cc.species_talent_choice_remaining),
-            color: c_aqua
+            text: "Talent choices: " + string(cc.species_talent_choice_remaining),
+            color: c_ltgray
         });
 
     // ---------- fixed skill / talent name lists ----------
@@ -4275,4 +4280,112 @@ function draw_species_generation_overview(cc, box_x, box_y, box_w, box_h_max)
 
     draw_set_color(c_white);
     return box_h;
+}
+
+
+
+function species_skill_choices_left(cc)
+{
+    // Restricted species-choice options (tracked on cc)
+    if (variable_struct_exists(cc, "species_skill_choice_remaining"))
+    {
+        // Only meaningful if this species actually has restricted options
+        if (species_skill_choices_are_restricted(cc))
+            return max(0, cc.species_skill_choice_remaining);
+    }
+
+    // Unrestricted free skill slots (working copy on cc preferred)
+    if (variable_struct_exists(cc, "free_skill_slots_remaining"))
+        return max(0, cc.free_skill_slots_remaining);
+
+    // Fallback: template count (only OK if you never mutate the global)
+    if (variable_struct_exists(cc, "locked_species")
+        && variable_struct_exists(global.species_data, cc.locked_species))
+    {
+        var sp = global.species_data[$ cc.locked_species];
+        if (variable_struct_exists(sp.creation, "knowledge_skills")
+            && variable_struct_exists(sp.creation.knowledge_skills, "choices")
+            && variable_struct_exists(sp.creation.knowledge_skills.choices, "count"))
+            return max(0, sp.creation.knowledge_skills.choices.count);
+    }
+    return 0;
+}
+
+function species_talent_choices_left(cc)
+{
+    if (variable_struct_exists(cc, "species_talent_choice_remaining"))
+    {
+        if (species_talent_choices_are_restricted(cc))
+            return max(0, cc.species_talent_choice_remaining);
+    }
+
+    if (variable_struct_exists(cc, "free_talent_slots_remaining"))
+        return max(0, cc.free_talent_slots_remaining);
+
+    if (variable_struct_exists(cc, "locked_species")
+        && variable_struct_exists(global.species_data, cc.locked_species))
+    {
+        var sp = global.species_data[$ cc.locked_species];
+        if (variable_struct_exists(sp.creation, "knowledge_talents")
+            && variable_struct_exists(sp.creation.knowledge_talents, "choices")
+            && variable_struct_exists(sp.creation.knowledge_talents.choices, "count"))
+            return max(0, sp.creation.knowledge_talents.choices.count);
+    }
+    return 0;
+}
+
+function species_has_skill_choices(cc)
+{
+    return species_skill_choices_are_restricted(cc)
+        || species_skill_choices_left(cc) > 0
+        || (variable_struct_exists(cc, "free_skill_slots_remaining"));
+}
+
+function species_has_talent_choices(cc)
+{
+    return species_talent_choices_are_restricted(cc)
+        || species_talent_choices_left(cc) > 0
+        || (variable_struct_exists(cc, "free_talent_slots_remaining"));
+}
+
+
+function species_get_size_from_traits(cc)
+{
+    // Prefer live character size if equipment/character already resolved it
+    if (variable_struct_exists(cc, "size") && is_string(cc.size) && cc.size != "")
+        return string(cc.size);
+
+    if (!variable_struct_exists(cc, "locked_species")) return "medium";
+    if (!variable_global_exists("species_data")) return "medium";
+    if (!variable_struct_exists(global.species_data, cc.locked_species)) return "medium";
+
+    var sp = global.species_data[$ cc.locked_species];
+
+    // Common size tokens in traits
+    var size_tokens = ["fine", "minute", "tiny", "tiny_small", "small", "stunty", "stout", "medium", "large", "giant", "huge"];
+
+    // stats.traits or top-level traits
+    var trait_lists = [];
+    if (variable_struct_exists(sp, "traits") && is_array(sp.traits))
+        array_push(trait_lists, sp.traits);
+    if (variable_struct_exists(sp, "stats")
+        && variable_struct_exists(sp.stats, "traits")
+        && is_array(sp.stats.traits))
+        array_push(trait_lists, sp.stats.traits);
+
+    for (var t = 0; t < array_length(trait_lists); t++)
+    {
+        var traits = trait_lists[t];
+        for (var i = 0; i < array_length(traits); i++)
+        {
+            var tr = string_lower(string(traits[i]));
+            for (var s = 0; s < array_length(size_tokens); s++)
+            {
+                if (tr == size_tokens[s])
+                    return size_tokens[s];
+            }
+        }
+    }
+
+    return "medium";
 }

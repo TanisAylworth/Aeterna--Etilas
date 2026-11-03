@@ -87,14 +87,12 @@ function Species_Data_SCR()
                 }
             },
 			attribute_description:
-	        "Strengths: Freedom and diversity. Muttish are mediocre to good in almost every facet.\n"
-	      + "Weaknesses: Being generally decent at everything often means not being great at anything.\n"
+	        "The Muttish are the jack of all trades species. They have no defined backgorunds and are universally present. Because of this Muttish Humans are wildly varried and have diverse potential.\n"
 	      + "Tip: Utilize your Species Attribute Choices to cover any weak spots in your attribute line up, or improve already good attributes.",
             
 			skill_talent_description:
-		    "Strengths: Muttish have a very high number of Free Skills and Talents. Use them to Generalize or Specialize.\n"
-		  + "Weaknesses: Warfare and heavy professional trades are less natural.\n"
-		  + "Tip: Spend free/species choices on skills that reinforce your tables before buying off-table at double cost.",
+		    "Muttish humans are not directly predisposed to any playstyle. Use this blank slate to experiment and craft the basis of a gneralist or a specialist style character.\n"
+		  + "Tip: This species has a large amount of Free Skill and Talent choices. Use them to diversify or hyper specialize in a playstyle.",
 			
 			knowledge_talents: {
                 fixed: ["Language (Common)",],
@@ -124,7 +122,7 @@ function Species_Data_SCR()
             },
             abilities: [],
             negatives: ["Strict Code","Stiff"],
-            traits: [],
+            traits: ["medium"],
             hit_locations: {
                 data: {
                     head: [1],
@@ -258,7 +256,7 @@ function Species_Data_SCR()
             },
             abilities: ["Ash Landers", "Trauma"],
             negatives: ["Unkempt", "Bad Reputation"],
-            traits: [],
+            traits: ["medium"],
             hit_locations: {
                 data: {
                     head: [1],
@@ -618,7 +616,7 @@ add_species("xiba_xisu", {
             },
             abilities: ["Screech", "Echolocation"],
             negatives: ["Blind"],
-            traits: ["winged"],
+            traits: ["winged", "medium"],
             hit_locations: {
                 data: {
                     head: [1],
