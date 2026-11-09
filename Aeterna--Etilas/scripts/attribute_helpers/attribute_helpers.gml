@@ -159,45 +159,57 @@ function auto_assign_attributes(cc)
     if (!is_struct(cc)) return;
     if (!is_array(cc.roll_pool)) return;
 
-    // ==========================================
-    // SNAPSHOT (NEW SYSTEM RULE)
-    // ==========================================
     push_history(cc);
 
-    // ==========================================
-    // BUILD UNASSIGNED LIST
-    // ==========================================
+    // ----- 1) Assign leftover rolls -----
     var unassigned = [];
-
     for (var i = 0; i < array_length(global.ATTRIBUTES); i++)
     {
         var attr = global.ATTRIBUTES[i];
-
         if (!variable_struct_exists(cc.assigned, attr))
             array_push(unassigned, attr);
     }
 
-    // ==========================================
-    // RANDOM ASSIGNMENT
-    // ==========================================
-    while (array_length(unassigned) > 0
-    && array_length(cc.roll_pool) > 0)
+    while (array_length(unassigned) > 0 && array_length(cc.roll_pool) > 0)
     {
         var attr_index = irandom(array_length(unassigned) - 1);
         var roll_index = irandom(array_length(cc.roll_pool) - 1);
-
         var attr = unassigned[attr_index];
         var roll = cc.roll_pool[roll_index];
 
         cc.assigned[$ attr] = roll;
         array_delete(cc.roll_pool, roll_index, 1);
-
         array_delete(unassigned, attr_index, 1);
     }
 
-    // ==========================================
-    // CLEANUP
-    // ==========================================
+    // ----- 2) Spend remaining species choice bonuses -----
+    // Prefer attributes that already have a high assigned roll
+    while (cc.species_bonus_remaining > 0)
+    {
+        var best_attr = "";
+        var best_score = -99999;
+
+        for (var i = 0; i < array_length(global.ATTRIBUTES); i++)
+        {
+            var attr = global.ATTRIBUTES[i];
+            if (variable_struct_exists(cc.species_bonus_map, attr))
+                continue; // already spent a choice +1 here
+
+            var _score = is_real(cc.assigned[$ attr]) ? cc.assigned[$ attr] : 0;
+            if (_score > best_score)
+            {
+                best_score = _score;
+                best_attr = attr;
+            }
+        }
+
+        if (best_attr == "")
+            break; // nowhere left to put a bonus
+
+        cc.species_bonus_map[$ best_attr] = true;
+        cc.species_bonus_remaining--;
+    }
+
     cc.selected_roll_index = -1;
     cc.selected_roll_value = undefined;
 }

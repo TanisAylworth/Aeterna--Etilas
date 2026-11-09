@@ -3320,42 +3320,55 @@ function draw_generation_help_box()
     draw_text_ext(box_x + pad, box_y + pad, text, line_sep, box_w - pad * 2);
 }
 
-
-
 function generation_random_spend(cc)
 {
     if (!is_struct(cc)) return;
     if (!variable_struct_exists(cc, "generation")) return;
 
-    generation_init_species_choices(cc);
+    // =========================================================
+    // 1) Spend FREE knowledge table choices
+    // =========================================================
+    var _all = get_all_knowledge_tables();
+    var candidates = [];
 
-    if (!cc.generation.tables_locked)
+    for (var i = 0; i < array_length(_all); i++)
+    {
+        var t = _all[i];
+        var is_owned =
+            (array_index_of(cc.generation.fixed_tables, t) != -1)
+            || (array_index_of(cc.generation.choice_tables, t) != -1)
+            || (array_index_of(cc.generation.purchased_tables, t) != -1);
+
+        if (!is_owned)
+            array_push(candidates, t);
+    }
+
+    while (cc.generation.table_choices_remaining > 0 && array_length(candidates) > 0)
+    {
+        var idx = irandom(array_length(candidates) - 1);
+        var table = candidates[idx];
+
+        array_push(cc.generation.choice_tables, table);
+        cc.generation.table_choices_remaining--;
+
+        refund_skill_table_discount(cc, table);
+        refund_talent_table_discount(cc, table);
+
+        array_delete(candidates, idx, 1);
+        show_debug_message("Auto table choice: " + table);
+    }
+
+    if (cc.generation.table_choices_remaining <= 0)
         cc.generation.tables_locked = true;
 
-    var tables = get_all_knowledge_tables();
-    if (array_length(tables) == 0) return;
-
-    if (cc.selected_table == "" || cc.selected_table == undefined)
-        cc.selected_table = tables[irandom(array_length(tables) - 1)];
-
     // --------------------------------------------------
-    // 1) Species skill choices (restricted options)
+    // rest unchanged
     // --------------------------------------------------
     generation_random_spend_species_skills(cc);
-
-    // --------------------------------------------------
-    // 2) Species talent choices (restricted options)
-    // --------------------------------------------------
     generation_random_spend_species_talents(cc);
-
-    // --------------------------------------------------
-    // 3) Free skill slots (unrestricted count on species)
-    // --------------------------------------------------
     generation_random_spend_free_skill_slots(cc);
 
-    // --------------------------------------------------
-    // 4) Remaining generation slots (existing logic)
-    // --------------------------------------------------
+    var tables = get_all_knowledge_tables(); // ensure this exists for the loop below
     var safety = 200;
     while (cc.generation_slots_remaining > 0 && safety > 0)
     {

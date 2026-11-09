@@ -1,27 +1,27 @@
 {
   "$GMSprite":"v2",
-  "%Name":"mail_breaker__1_",
+  "%Name":"spr_rondel",
   "bboxMode":0,
   "bbox_bottom":134,
   "bbox_left":70,
   "bbox_right":89,
-  "bbox_top":100,
+  "bbox_top":85,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"d1fc7bec-80db-438f-b9a0-704ae225b427","name":"d1fc7bec-80db-438f-b9a0-704ae225b427","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"922b3c81-5425-4d97-a483-8e80582f6f4b","name":"922b3c81-5425-4d97-a483-8e80582f6f4b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":320,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"5759dfd8-fa1a-4b38-a9b3-5c0c6b6d6b29","blendMode":0,"displayName":"default","isLocked":false,"name":"5759dfd8-fa1a-4b38-a9b3-5c0c6b6d6b29","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"e9c7fc63-13f3-413b-93cf-33a939eda387","blendMode":0,"displayName":"default","isLocked":false,"name":"e9c7fc63-13f3-413b-93cf-33a939eda387","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
-  "name":"mail_breaker__1_",
+  "name":"spr_rondel",
   "nineSlice":null,
   "origin":0,
   "parent":{
@@ -33,7 +33,7 @@
   "resourceVersion":"2.0",
   "sequence":{
     "$GMSequence":"v1",
-    "%Name":"mail_breaker__1_",
+    "%Name":"spr_rondel",
     "autoRecord":true,
     "backdropHeight":768,
     "backdropImageOpacity":0.5,
@@ -57,7 +57,7 @@
       "resourceType":"KeyframeStore<MomentsEventKeyframe>",
       "resourceVersion":"2.0",
     },
-    "name":"mail_breaker__1_",
+    "name":"spr_rondel",
     "playback":1,
     "playbackSpeed":30.0,
     "playbackSpeedType":0,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d1fc7bec-80db-438f-b9a0-704ae225b427","path":"sprites/mail_breaker__1_/mail_breaker__1_.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"f6b64c41-a138-4b9a-9a57-84d6beaa3283","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"922b3c81-5425-4d97-a483-8e80582f6f4b","path":"sprites/spr_rondel/spr_rondel.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"53057c31-ad65-44fe-95f7-10ed572488f1","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

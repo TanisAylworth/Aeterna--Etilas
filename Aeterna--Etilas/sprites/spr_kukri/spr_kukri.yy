@@ -1,6 +1,6 @@
 {
   "$GMSprite":"v2",
-  "%Name":"kukri__1_",
+  "%Name":"spr_kukri",
   "bboxMode":0,
   "bbox_bottom":184,
   "bbox_left":75,
@@ -21,7 +21,7 @@
   "layers":[
     {"$GMImageLayer":"","%Name":"66fec028-df3e-4a91-80d9-c4c859493e45","blendMode":0,"displayName":"default","isLocked":false,"name":"66fec028-df3e-4a91-80d9-c4c859493e45","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
-  "name":"kukri__1_",
+  "name":"spr_kukri",
   "nineSlice":null,
   "origin":0,
   "parent":{
@@ -33,7 +33,7 @@
   "resourceVersion":"2.0",
   "sequence":{
     "$GMSequence":"v1",
-    "%Name":"kukri__1_",
+    "%Name":"spr_kukri",
     "autoRecord":true,
     "backdropHeight":768,
     "backdropImageOpacity":0.5,
@@ -57,7 +57,7 @@
       "resourceType":"KeyframeStore<MomentsEventKeyframe>",
       "resourceVersion":"2.0",
     },
-    "name":"kukri__1_",
+    "name":"spr_kukri",
     "playback":1,
     "playbackSpeed":30.0,
     "playbackSpeedType":0,
@@ -69,7 +69,7 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"0506de79-6d85-44b7-9331-91772388a924","path":"sprites/kukri__1_/kukri__1_.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"0506de79-6d85-44b7-9331-91772388a924","path":"sprites/spr_kukri/spr_kukri.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"99e09b26-ec50-4a0e-b04e-11c236f23727","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],

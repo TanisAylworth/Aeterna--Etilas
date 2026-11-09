@@ -147,4 +147,11 @@ draw_equipment_tooltip(cc);
 briefing_draw(cc);
 draw_equipment_tooltip(cc);
 
+// TEMP preview box — center bottom of left panel or fixed rect
+var px = lay.left_x;
+var py = lay.left_y + lay.left_h - 280;
+var pw = lay.left_w;
+var ph = 270;
+draw_equipment_preview(cc, px, py, pw, ph);
+
 }
