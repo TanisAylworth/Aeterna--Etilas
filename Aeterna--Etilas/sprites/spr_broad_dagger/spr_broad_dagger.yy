@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Weapon_Sprites",
-    "path":"folders/Sprites/Weapon_Sprites.yy",
+    "name":"Daggers",
+    "path":"folders/Sprites/Weapon_Sprites/Daggers.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

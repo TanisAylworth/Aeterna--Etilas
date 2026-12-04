@@ -44,7 +44,6 @@ audio_sound_pitch(snd, random_range(0.90, 1.10));
 		auto_assign_attributes(cc);
 		};
 
-    var screen_w = display_get_gui_width();
 
     // ==========================================
     // CONFIG
@@ -313,8 +312,6 @@ audio_sound_pitch(snd, random_range(0.90, 1.10));
     // CONFIRM BUTTON
     if (global.char_creation.locked_species != undefined)
     {
-        var screen_w = display_get_gui_width();
-        var screen_h = display_get_gui_height();
 
         var btn_w = cc.confirm_btn.w;
         var btn_h = cc.confirm_btn.h;

@@ -185,7 +185,6 @@ function get_skill_check_nodes(skill, cc)
                 }
             }
             break;
-            break;
           
         default:
             if (variable_struct_exists(check, "attribute"))
@@ -254,7 +253,6 @@ function get_skill_check_result(cc, skill)
 
         case "all":
             var total = 0;
-            var nodes = get_skill_check_nodes(skill, cc);
             
             for (var i = 0; i < array_length(nodes); i++)
             {

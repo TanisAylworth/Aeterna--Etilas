@@ -295,7 +295,6 @@ else
 draw_section_header(col3_x, top_y, 340, "COMBAT STATISTICS");
 
 var cy = top_y + 32;
-var ch = get_all_characteristics(cc);   // already calculated earlier
 
 // Equipment Penalty = max(0, total WP of equipped items - Strength)
 var equip_penalty = 0;

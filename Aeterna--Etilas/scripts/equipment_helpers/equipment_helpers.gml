@@ -1898,11 +1898,11 @@ function equipment_slot_anchor(slot_key, size_name)
         case "head":       ax = 0;   ay = -40; break;
         case "torso":      ax = 0;   ay = 0;   break;
         case "right_arm":  ax = 18;  ay = 8;   break;
-        case "left_arm":   ax = -18; ay = 8;   mirror = true; break;
+        case "left_arm":   ax = -18; ay = 8;   break;
         case "right_leg":  ax = 10;  ay = 42;  break;
-        case "left_leg":   ax = -10; ay = 42;  mirror = true; break;
-        case "right_hand": ax = 28;  ay = 22;  break;
-        case "left_hand":  ax = -28; ay = 22;  mirror = true; break;
+        case "left_leg":   ax = -10; ay = 42;  break;
+        case "right_hand": ax = -78;  ay = -8;  break;
+        case "left_hand":  ax = 24; ay = 16;  break;
         default:           ax = 0;   ay = 0;   break;
     }
 
@@ -1929,7 +1929,6 @@ function equipment_draw_worn_overlays(cc, cx, cy, body_scale)
 
     var size_name = equipment_get_size_name(cc);
 
-    // Draw order: body already drawn; then armor under → weapons on top
     var order = [
         "torso", "head",
         "left_leg", "right_leg",
@@ -1944,41 +1943,18 @@ function equipment_draw_worn_overlays(cc, cx, cy, body_scale)
 
         var val = cc.equipment_worn[$ key];
 
-        // Hands: single id
         if (is_string(val) && val != "")
         {
             equipment_draw_item_on_slot(cc, val, key, cx, cy, body_scale, size_name);
-			// temporary — call once after equip succeeds
-show_debug_message("WORN: " + string(cc.equipment_worn));
-var it = equipment_find_item_by_id("broad_dagger");
-show_debug_message("FOUND: " + string(it != undefined));
-if (it != undefined)
-{
-    show_debug_message("sprite: " + string(variable_struct_exists(it, "sprite") ? it.sprite : "no field"));
-    show_debug_message("sprite_worn: " + string(variable_struct_exists(it, "sprite_worn") ? it.sprite_worn : "no field"));
-    if (variable_struct_exists(it, "sprite_worn"))
-        show_debug_message("exists?: " + string(sprite_exists(it.sprite_worn)));
-}
         }
-        // Body: layer stack (under → outer)
         else if (is_array(val))
         {
             for (var j = 0; j < array_length(val); j++)
                 equipment_draw_item_on_slot(cc, val[j], key, cx, cy, body_scale, size_name);
-				// temporary — call once after equip succeeds
-show_debug_message("WORN: " + string(cc.equipment_worn));
-var it = equipment_find_item_by_id("broad_dagger");
-show_debug_message("FOUND: " + string(it != undefined));
-if (it != undefined)
-{
-    show_debug_message("sprite: " + string(variable_struct_exists(it, "sprite") ? it.sprite : "no field"));
-    show_debug_message("sprite_worn: " + string(variable_struct_exists(it, "sprite_worn") ? it.sprite_worn : "no field"));
-    if (variable_struct_exists(it, "sprite_worn"))
-        show_debug_message("exists?: " + string(sprite_exists(it.sprite_worn)));
-}
         }
     }
 }
+
 
 function equipment_draw_item_on_slot(cc, item_id, slot_key, cx, cy, body_scale, size_name)
 {
@@ -1994,26 +1970,27 @@ function equipment_draw_item_on_slot(cc, item_id, slot_key, cx, cy, body_scale, 
 
     var anc = equipment_slot_anchor(slot_key, size_name);
 
-    // Position in GUI space
     var ix = cx + anc.x * body_scale;
     var iy = cy + anc.y * body_scale;
 
-    // Mirror left-side slots (and left hand)
-    var xscale = body_scale * anc.size_scale;
-    var yscale = body_scale * anc.size_scale;
+    // Weapons sit smaller than the full body scale
+    var item_scale = 1; // tune: 0.35–0.6 typical for 64px gear on larger body art
+    if (variable_struct_exists(item, "worn_scale"))
+        item_scale = item.worn_scale;
+
+    var xscale = body_scale * anc.size_scale * item_scale;
+    var yscale = body_scale * anc.size_scale * item_scale;
     if (anc.mirror)
         xscale = -xscale;
 
-    // Optional per-item nudge (if one knife was authored slightly off)
     var ox = variable_struct_exists(item, "worn_ox") ? item.worn_ox : 0;
     var oy = variable_struct_exists(item, "worn_oy") ? item.worn_oy : 0;
     ix += ox * body_scale;
     iy += oy * body_scale;
+	
 
     draw_sprite_ext(spr, 0, ix, iy, xscale, yscale, 0, c_white, 1);
 }
-
-
 
 function eq_spr(name)
 {

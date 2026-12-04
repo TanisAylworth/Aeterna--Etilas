@@ -33,8 +33,6 @@ function equipment_step_init(cc)
     }
 
     cc.equipment_initialized = true;
-    show_debug_message("Equipment init — gold: " + string(start_gold)
-        + " | slots: " + string(array_length(slots)));
 		
 		cc.equipment.drag = {
     active: false,

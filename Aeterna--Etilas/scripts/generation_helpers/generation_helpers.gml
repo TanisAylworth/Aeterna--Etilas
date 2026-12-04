@@ -1009,7 +1009,7 @@ if (species_choice_skill != undefined
 
                 if (!variable_struct_exists(cc.free_skill_ranks, skill_key))
                     cc.free_skill_ranks[$ skill_key] = 0;
-					var snd = audio_play_sound(scribble, 5, false);
+					snd = audio_play_sound(scribble, 5, false);
 				audio_sound_pitch(snd, random_range(0.90, 1.10));
                 cc.free_skill_ranks[$ skill_key]++;
                 return;
@@ -1433,12 +1433,6 @@ function draw_tables_column(cc, L, tables_x)
         var has_species_opt = table_contains_species_skill_option(cc, table)
             || table_contains_species_talent_option(cc, table);
 
-                // --- Flags ---
-        var is_fixed      = array_index_of(cc.generation.fixed_tables, table) != -1;
-        var is_choice     = array_index_of(cc.generation.choice_tables, table) != -1;
-        var is_purchased  = array_index_of(cc.generation.purchased_tables, table) != -1;
-        var is_selected   = (cc.selected_table == table);
-        var hovered       = (cc.hovered_table == table);
 
         // Persistent: table lists a species skill/talent option
         var show_species_gold = table_contains_species_skill_option(cc, table)
@@ -2086,7 +2080,7 @@ var trained = skill_is_trained(cc, hovered_key);
     else
     {
         // Single check (original style)
-        var info = get_skill_check_result(cc, skill);
+         info = get_skill_check_result(cc, skill);
         var total_check = variable_struct_exists(info, "total") ? info.total : 0;
 		var cannot_test = false;
 
@@ -2660,12 +2654,12 @@ cc.specialization_popup_hover = -1;
     }
 	
 	// Lookup talent (full name or without (X))
-var tdata = undefined;
+ tdata = undefined;
 if (variable_struct_exists(global.talent_data, talent_key))
     tdata = global.talent_data[$ talent_key];
 else
 {
-    var lookup = string_replace_all(talent_key, " (X)", "");
+     lookup = string_replace_all(talent_key, " (X)", "");
     if (variable_struct_exists(global.talent_data, lookup))
         tdata = global.talent_data[$ lookup];
     else if (variable_struct_exists(global.talent_data, lookup + " (X)"))
@@ -3367,6 +3361,7 @@ function generation_random_spend(cc)
     generation_random_spend_species_skills(cc);
     generation_random_spend_species_talents(cc);
     generation_random_spend_free_skill_slots(cc);
+	generation_random_spend_free_talent_slots(cc);
 
     var tables = get_all_knowledge_tables(); // ensure this exists for the loop below
     var safety = 200;
@@ -3472,6 +3467,85 @@ function generation_random_spend_species_talents(cc)
     }
 }
 
+function generation_random_spend_free_talent_slots(cc)
+{
+    if (!is_struct(cc)) return;
+    if (!variable_struct_exists(cc, "locked_species")) return;
+    if (!variable_struct_exists(global.species_data, cc.locked_species)) return;
+
+    // Prefer live counter on cc if you track it there
+    var remaining = 0;
+    if (variable_struct_exists(cc, "free_talent_slots_remaining"))
+        remaining = cc.free_talent_slots_remaining;
+    else
+    {
+        var sp = global.species_data[$ cc.locked_species];
+        if (variable_struct_exists(sp.creation, "knowledge_talents")
+            && variable_struct_exists(sp.creation.knowledge_talents, "choices")
+            && variable_struct_exists(sp.creation.knowledge_talents.choices, "count"))
+        {
+            // Only unrestricted free slots (no restricted options list)
+            var ch = sp.creation.knowledge_talents.choices;
+            var has_options = variable_struct_exists(ch, "options")
+                && is_array(ch.options)
+                && array_length(ch.options) > 0;
+            if (!has_options)
+                remaining = ch.count;
+        }
+    }
+
+    if (remaining <= 0) return;
+
+    if (!variable_struct_exists(cc, "free_slot_talents"))
+        cc.free_slot_talents = [];
+
+    // Pool: talents from owned tables
+    var pool = [];
+    var tables = get_all_knowledge_tables();
+    for (var t = 0; t < array_length(tables); t++)
+    {
+        var table = tables[t];
+        if (!table_is_owned(cc, table)) continue;
+        if (!variable_struct_exists(global.knowledge_table_data, table)) continue;
+
+        var td = global.knowledge_table_data[$ table];
+        if (!variable_struct_exists(td, "talents") || !is_array(td.talents)) continue;
+
+        for (var i = 0; i < array_length(td.talents); i++)
+        {
+            var name = td.talents[i];
+            // Skip if already owned at rank 0+
+            if (get_talent_rank(cc, name) >= 0) continue;
+            array_push(pool, name);
+        }
+    }
+
+    while (remaining > 0 && array_length(pool) > 0)
+    {
+        var idx = irandom(array_length(pool) - 1);
+        var talent = pool[idx];
+
+        // First rank owned (match your normal free-talent buy)
+        set_talent_rank(cc, talent, 0);
+
+        if (!array_contains(cc.free_slot_talents, talent))
+            array_push(cc.free_slot_talents, talent);
+
+        remaining--;
+        array_delete(pool, idx, 1);
+        show_debug_message("Auto free talent: " + talent);
+    }
+
+    // Write remaining back
+    if (variable_struct_exists(cc, "free_talent_slots_remaining"))
+        cc.free_talent_slots_remaining = remaining;
+    else
+    {
+        var sp = global.species_data[$ cc.locked_species];
+        if (variable_struct_exists(sp.creation.knowledge_talents, "choices"))
+            sp.creation.knowledge_talents.choices.count = remaining;
+    }
+}
 
 function generation_random_spend_free_skill_slots(cc)
 {

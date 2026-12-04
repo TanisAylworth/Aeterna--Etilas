@@ -71,11 +71,9 @@ show_debug_message("Slots for " + string(cc.locked_species)
 	
 	
 	
-	var sch = get_species_skill_choices(cc);
 	cc.species_skill_choice_remaining = (sch != undefined) ? sch.count : 0;
 	cc.species_skill_choice_required  = cc.species_skill_choice_remaining;
 
-	var tch = get_species_talent_choices(cc);
 	cc.species_talent_choice_remaining = (tch != undefined) ? tch.count : 0;
 	cc.species_talent_choice_required  = cc.species_talent_choice_remaining;
 

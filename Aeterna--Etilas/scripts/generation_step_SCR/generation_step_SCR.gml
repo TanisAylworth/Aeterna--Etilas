@@ -110,7 +110,6 @@ if (variable_struct_exists(cc, "species_talent_choice_remaining")
 	
 	// Confirm generation → equipment
 var screen_w = display_get_gui_width();
-var screen_h = display_get_gui_height();
 var btn_w = 260;
 var btn_h = 60;
 var btn_x = (screen_w - btn_w) * 0.5;
